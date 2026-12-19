@@ -1,0 +1,22 @@
+profile: native
+authorization_scope: default
+cache: .cache
+models:
+  embedding:
+    model: Qwen/Qwen3-Embedding-4B
+    revision: 5cf2132abc99cad020ac570b19d031efec650f2b
+    instruction: Given a web search query, retrieve relevant passages that answer the query
+    query_prompt: "Instruct: {instruction}\nQuery:"
+    doc_prompt: ""
+    batch_size: 16
+    top_n: 100
+    tokenizer_kwargs: {padding_side: left}
+    model_kwargs: {dtype: bfloat16}
+  generator:
+    model: Qwen/Qwen3-30B-A3B-Instruct-2507
+    revision: 0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe
+    tensor_parallel_size: 4
+  reranker:
+    model: Qwen/Qwen3-Reranker-0.6B
+    revision: e61197ed45024b0ed8a2d74b80b4d909f1255473
+    batch_size: 8

@@ -1,0 +1,35 @@
+profile: tapestry
+deployment: site_a
+authorization_scope: default
+cache: .cache
+models:
+  embedding:
+    model: Qwen/Qwen3-Embedding-4B
+    revision: 5cf2132abc99cad020ac570b19d031efec650f2b
+    instruction: Given a web search query, retrieve relevant passages that answer the query
+    query_prompt: "Instruct: {instruction}\nQuery:"
+    doc_prompt: ""
+    batch_size: 16
+    top_n: 100
+    tokenizer_kwargs: {padding_side: left}
+    model_kwargs: {dtype: bfloat16}
+  generator:
+    model: Qwen/Qwen3-30B-A3B-Instruct-2507
+    revision: 0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe
+    tensor_parallel_size: 4
+  llama_qreason:
+    namespace_env: QREASON_NAMESPACE
+    model: Llama-3.1-8B-QReason-Rewriter
+    revision: 71501d876d68d4e0dc6326d6f36bba0e2badbf26
+    batch_size: 48
+    dtype: bfloat16
+  qreason_rerank:
+    namespace_env: QREASON_NAMESPACE
+    model: Llama-QReason-Qwen3-Reranker-0.6B
+    revision: c9926d958a4fa33277aae4cd8a22e4ef301005f8
+    batch_size: 16
+    dtype: bfloat16
+components:
+  model: minghanw/Tapestry-Qwen3-30B-A3B-Instruct-2507-FedMoE
+  revision: 37c0df59d45790afb580996033e4a733536518f6
+  bundle: f0d3961d1929ce1f3a9da867fe0aa3846ee2e8f14863151823b86fd81a0d8aae

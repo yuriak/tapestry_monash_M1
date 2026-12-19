@@ -1,0 +1,6 @@
+# Granite training only. For evaluation use the repository's inference requirements.
+torch==2.6.0
+transformers==4.51.3
+accelerate==1.16.0
+safetensors==0.8.0
+huggingface-hub==0.36.2

@@ -1,0 +1,4 @@
+torch==2.13.0
+transformers==5.19.0
+peft
+PyYAML==6.0.5

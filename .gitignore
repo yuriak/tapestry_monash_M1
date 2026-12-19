@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.cache/
+models/
+outputs/
+runs/
+*.safetensors
+*.bin
+*.pt
+*.jsonl
+!examples/*.jsonl
+
+.ipynb_checkpoints/
+*.log
