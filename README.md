@@ -190,8 +190,8 @@ Results pool questions from both sites. Macro-F1 uses pooled class counts. The o
 
 | Benchmark | Metric | Native | Tapestry |
 |---|---|---:|---:|
-| mini-BioASQ | Groundedness | | |
-| Legal RAG Bench | Groundedness | | |
+| mini-BioASQ | Groundedness | 94.77 | 94.91 |
+| Legal RAG Bench | Groundedness | 83.00 | 85.00 |
 
 Groundedness measures whether the supplied passages support the response. It is reported separately over valid judgments and does not enter the six-benchmark mean.
 
