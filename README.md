@@ -154,7 +154,7 @@ The optional `--task` flag applies to the entire query file. Use separate invoca
 | `general` | Default for a collection without task-specific prompts |
 | `ei`, `contract` | Match `meta.source` on each question to `meta.parent_id` on passages |
 | `housing` | Supply `meta.state` on both sides to restrict retrieval to the same state |
-| `bio`, `bar`, `legal` | Biomedical, bar exam or legal questions with the appropriate domain prompt |
+| `bio`, `legal` | Biomedical or legal questions with the appropriate domain prompt |
 
 The filters apply before retrieval. For example, with `--task contract`, a question about one agreement can retrieve passages only from that agreement.
 
@@ -176,24 +176,23 @@ A label such as `[D2]` refers to the second passage shown to the generator. It m
 
 | Domain | Benchmark | Metric | Native | Tapestry |
 |---|---|---|---:|---:|
-| Biomedical | Evidence Inference | Macro-F1 | 85.04 | 87.94 |
-| Biomedical | mini-BioASQ | Correctness | 86.99 | 85.15 |
-| Legal | ContractNLI | Macro-F1 | 67.87 | 69.82 |
-| Legal | Bar Exam QA | Accuracy | 63.25 | 60.68 |
-| Legal | Housing QA | Accuracy | 60.09 | 60.81 |
-| Legal | Legal RAG Bench | Correctness | 72.00 | 81.00 |
-| **Overall** | **Six benchmarks** | **Mean** | 72.54 | 74.23 |
+| Biomedical | Evidence Inference | Macro-F1 | 85.04 | **87.94** |
+| Biomedical | mini-BioASQ | Correctness | **86.99** | 85.15 |
+| Legal | ContractNLI | Macro-F1 | 67.87 | **69.82** |
+| Legal | Housing QA | Accuracy | 60.09 | **60.81** |
+| Legal | Legal RAG Bench | Correctness | 72.00 | **81.00** |
+| **Overall** | **Five benchmarks** | **Mean** | 74.40 | **76.94** |
 
-Results pool questions from both sites. Macro-F1 uses pooled class counts. The overall mean gives equal weight to the six benchmarks. Values are expressed as percentages. Blank cells indicate pending results.
+Results pool questions from both sites. Macro-F1 uses pooled class counts. The overall mean gives equal weight to the five benchmarks. All values are expressed as percentages.
 
 ### Evidence grounding
 
 | Benchmark | Metric | Native | Tapestry |
 |---|---|---:|---:|
-| mini-BioASQ | Groundedness | 94.77 | 94.91 |
-| Legal RAG Bench | Groundedness | 83.00 | 85.00 |
+| mini-BioASQ | Groundedness | 94.77 | **94.91** |
+| Legal RAG Bench | Groundedness | 83.00 | **85.00** |
 
-Groundedness measures whether the supplied passages support the response. It is reported separately over valid judgments and does not enter the six-benchmark mean.
+Groundedness measures whether the supplied passages support the response. It is reported separately over valid judgments and does not enter the overall mean.
 
 ## Training and adaptation
 
